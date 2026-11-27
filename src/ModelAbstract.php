@@ -117,7 +117,7 @@ abstract class ModelAbstract {
 			if (isset($filter[0])) {
 				// is index array
 				$limit = count($filter);
-				$query->where(field($this->_primary_key)->in($filter));
+				$query->where(field($this->_primary_key)->in(...$filter));
 			} else {
 				foreach ($filter as $k => $v) {
 					$query->andWhere(field($k)->eq($v));

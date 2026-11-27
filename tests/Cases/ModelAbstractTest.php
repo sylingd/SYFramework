@@ -91,8 +91,8 @@ class ModelAbstractTest extends TestCase {
 		$this->driver->result = [];
 		$this->model->list([1, 2, 3]);
 		[$sql, $params] = $this->driver->queries[0];
-		$this->assertEquals('SELECT * FROM `user` WHERE `id` IN (?) LIMIT 3 OFFSET 0', $sql);
-		$this->assertEquals([[1, 2, 3]], $params);
+		$this->assertEquals('SELECT * FROM `user` WHERE `id` IN (?, ?, ?) LIMIT 3 OFFSET 0', $sql);
+		$this->assertEquals([1, 2, 3], $params);
 	}
 
 	public function testSetWithColsAndFilter() {
